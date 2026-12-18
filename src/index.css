@@ -1,0 +1,876 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Inter Tight", "Inter", -apple-system, sans-serif;
+  --font-sans: "Inter", "Inter Tight", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: "Roboto Mono", "JetBrains Mono", "SF Mono", Consolas, monospace;
+
+  /* Brand-Matched Obsidian-Graphite Neutral Scale (replaces cool/violet default Tailwind zinc/slate) */
+  --color-zinc-50: #f4f7f5;
+  --color-zinc-100: #eaecef;
+  --color-zinc-200: #d8dee4;
+  --color-zinc-300: #b7bfc8;
+  --color-zinc-400: #848e9c;
+  --color-zinc-500: #68737e;
+  --color-zinc-600: #4b535d;
+  --color-zinc-700: #2b3139;
+  --color-zinc-800: #1e2329;
+  --color-zinc-900: #14171c;
+  --color-zinc-950: #0b0e11;
+
+  --color-slate-50: #f4f7f5;
+  --color-slate-100: #ebf0ed;
+  --color-slate-200: #dbe3de;
+  --color-slate-300: #cbd6cf;
+  --color-slate-400: #848e9c;
+  --color-slate-500: #5a6660;
+  --color-slate-600: #424c47;
+  --color-slate-700: #2b3139;
+  --color-slate-800: #181a20;
+  --color-slate-900: #111614;
+  --color-slate-950: #0b0e11;
+
+  --color-neutral-50: #f4f7f5;
+  --color-neutral-100: #eaecef;
+  --color-neutral-200: #d8dee4;
+  --color-neutral-300: #b7bfc8;
+  --color-neutral-400: #848e9c;
+  --color-neutral-500: #68737e;
+  --color-neutral-600: #4b535d;
+  --color-neutral-700: #2b3139;
+  --color-neutral-800: #1e2329;
+  --color-neutral-900: #14171c;
+  --color-neutral-950: #0b0e11;
+}
+
+:root {
+  --bg-canvas: #0b0e11;
+  --bg-surface: #121519;
+  --bg-elevated: #181a20;
+  --bg-subtle: #1c2026;
+  --text-primary: #eaecef;
+  --text-muted: #848e9c;
+  --border-subtle: rgba(234, 236, 239, 0.1);
+  --accent-primary: #00c076;
+  --accent-primary-hover: #00d080;
+  --accent-contrast: #ffffff;
+  --accent-negative: #f6465d;
+  --accent-negative-hover: #f8556c;
+  --accent-warning: #f59e0b;
+}
+
+@layer base {
+  html, body, #root {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  :root, body, *, *::before, *::after {
+    font-family: "Inter", "Inter Tight", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    box-sizing: border-box;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display, .brand-heading {
+    font-family: "Inter Tight", "Inter", -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  button, [role="button"], input, select, textarea {
+    font-family: inherit;
+    border-radius: 0.5rem;
+  }
+}
+
+/* Surface & Card Utilities - Nexus Dark & Mint Theme */
+.liquid-glass {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.liquid-card {
+  background: var(--bg-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.liquid-dock {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  box-shadow: none;
+}
+
+/* Ambient Brand Glow Helpers */
+.ambient-glow-gold {
+  background: transparent;
+}
+
+.liquid-btn-primary {
+  background: var(--accent-primary);
+  color: #000000;
+  font-weight: 700;
+  border-radius: 0.75rem;
+  box-shadow: none;
+}
+
+.liquid-btn-primary:hover {
+  background: var(--accent-primary-hover);
+}
+
+.liquid-btn-green {
+  background: var(--accent-primary);
+  color: var(--accent-contrast);
+  border-radius: 0.75rem;
+  box-shadow: none;
+}
+
+.liquid-btn-red {
+  background: var(--accent-negative);
+  color: var(--accent-contrast);
+  border-radius: 0.75rem;
+  box-shadow: none;
+}
+
+/* Align numeric columns consistently */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Custom minimal sleek scrollbar */
+/* Custom minimal sleek scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(234, 236, 239, 0.16);
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(234, 236, 239, 0.3);
+}
+
+.light-theme ::-webkit-scrollbar-thumb {
+  background: rgba(17, 22, 20, 0.18);
+}
+.light-theme ::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 22, 20, 0.34);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom App Tab Styles - Modern Minimalist Underline Tab Design */
+
+.app-tab-active,
+.app-tab-active:hover,
+.app-tab-active:focus,
+.app-tab-active:focus-visible,
+.app-tab-active:active {
+  position: relative;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding-bottom: 6px;
+  transition: color 0.15s ease-in-out;
+}
+
+.app-tab-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #00c076;
+  border-radius: 9999px;
+  box-shadow: none;
+}
+
+.app-tab-inactive,
+.app-tab-inactive:focus,
+.app-tab-inactive:focus-visible,
+.app-tab-inactive:active {
+  position: relative;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #848e9c !important;
+  font-weight: 500 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding-bottom: 6px;
+  transition: color 0.15s ease-in-out;
+}
+
+.app-tab-inactive:hover {
+  color: #ffffff !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Secondary / Sub-Tab Active (Clean Mint Underline) */
+.app-subtab-active,
+.app-subtab-active:hover,
+.app-subtab-active:focus,
+.app-subtab-active:focus-visible,
+.app-subtab-active:active {
+  position: relative;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding-bottom: 4px;
+  transition: color 0.15s ease-in-out;
+}
+
+.app-subtab-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: #00c076;
+  border-radius: 9999px;
+}
+
+.app-subtab-inactive,
+.app-subtab-inactive:focus,
+.app-subtab-inactive:focus-visible,
+.app-subtab-inactive:active {
+  position: relative;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #848e9c !important;
+  font-weight: 500 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding-bottom: 4px;
+  transition: color 0.15s ease-in-out;
+}
+
+.app-subtab-inactive:hover {
+  color: #ffffff !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Dark Mode Brand Surface Harmonization (aligns cold navy/GitHub dark hexes with Nexus Obsidian #0b0e11 / #181a20) */
+:where(html:not(.light)) [class~="bg-[#0d1117]"],
+:where(html:not(.light)) [class~="bg-[#0c0e14]"],
+:where(html:not(.light)) [class~="bg-[#0e1117]"],
+:where(html:not(.light)) [class~="bg-[#0f1217]"] {
+  background-color: var(--bg-surface);
+}
+
+:where(html:not(.light)) [class~="bg-[#12151e]"],
+:where(html:not(.light)) [class~="bg-[#12161f]"],
+:where(html:not(.light)) [class~="bg-[#131722]"],
+:where(html:not(.light)) [class~="bg-[#14171f]"],
+:where(html:not(.light)) [class~="bg-[#141720]"],
+:where(html:not(.light)) [class~="bg-[#141822]"] {
+  background-color: #15181e;
+}
+
+:where(html:not(.light)) [class~="bg-[#161b22]"],
+:where(html:not(.light)) [class~="bg-[#181c27]"],
+:where(html:not(.light)) [class~="bg-[#181d28]"],
+:where(html:not(.light)) [class~="bg-[#1a1e24]"],
+:where(html:not(.light)) [class~="bg-[#1a202c]"],
+:where(html:not(.light)) [class~="bg-[#1b1f28]"],
+:where(html:not(.light)) [class~="bg-[#1b212d]"],
+:where(html:not(.light)) [class~="bg-[#1c2230]"] {
+  background-color: var(--bg-elevated);
+}
+
+:where(html:not(.light)) [class~="bg-[#202630]"],
+:where(html:not(.light)) [class~="bg-[#202736]"],
+:where(html:not(.light)) [class~="bg-[#252d3d]"] {
+  background-color: #20252c;
+}
+
+/* Light Theme Comprehensive Global Overrides (Bright Crisp Mint-Alabaster Palette) */
+html.light,
+body.light-theme,
+.light-theme {
+  --bg-canvas: #f9fcfa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f2f7f4;
+  --text-primary: #141c18;
+  --text-muted: #63736b;
+  --border-subtle: #e4ece7;
+  --accent-primary: #008f52;
+  --accent-primary-hover: #00a863;
+  --accent-contrast: #ffffff;
+  --accent-negative: #d92138;
+  --accent-negative-hover: #e12d46;
+  --accent-warning: #b45309;
+  background-color: var(--bg-canvas) !important;
+  color: var(--text-primary) !important;
+}
+
+html.light body {
+  background-color: var(--bg-canvas) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Modal, Card, Popover, & Dock Base Elements - Flat 1px Borders */
+.light-theme .liquid-card,
+.light-theme .liquid-glass,
+.light-theme .liquid-dock {
+  background: var(--bg-surface) !important;
+  border-color: var(--border-subtle) !important;
+  box-shadow: none !important;
+  color: var(--text-primary) !important;
+}
+
+/* Primary Dark Surfaces -> Clean White Surface (#ffffff) */
+.light-theme [class~="bg-[#0a0805]"],
+.light-theme [class^="bg-[#0a0805]/"],
+.light-theme [class*=" bg-[#0a0805]/"],
+.light-theme [class~="bg-[#0b0e11]"],
+.light-theme [class^="bg-[#0b0e11]/"],
+.light-theme [class*=" bg-[#0b0e11]/"],
+.light-theme [class~="bg-[#0c0a06]"],
+.light-theme [class~="bg-[#0c0d10]"],
+.light-theme [class^="bg-[#0c0d10]/"],
+.light-theme [class*=" bg-[#0c0d10]/"],
+.light-theme [class~="bg-[#0c0e14]"],
+.light-theme [class^="bg-[#0c0e14]/"],
+.light-theme [class*=" bg-[#0c0e14]/"],
+.light-theme [class~="bg-[#0d0f12]"],
+.light-theme [class~="bg-[#0d1117]"],
+.light-theme [class^="bg-[#0d1117]/"],
+.light-theme [class*=" bg-[#0d1117]/"],
+.light-theme [class~="bg-[#0e0b06]"],
+.light-theme [class~="bg-[#0e1117]"],
+.light-theme [class~="bg-[#0f0c07]"],
+.light-theme [class~="bg-[#0f1217]"],
+.light-theme [class~="bg-[#100d07]"],
+.light-theme [class~="bg-[#120e08]"],
+.light-theme [class~="bg-[#120f0a]"],
+.light-theme [class~="bg-[#12141a]"],
+.light-theme [class~="bg-[#121519]"],
+.light-theme [class~="bg-[#12151e]"],
+.light-theme [class^="bg-[#12151e]/"],
+.light-theme [class*=" bg-[#12151e]/"],
+.light-theme [class~="bg-[#12161f]"],
+.light-theme [class~="bg-[#131722]"],
+.light-theme [class~="bg-[#141008]"],
+.light-theme [class~="bg-[#14171f]"],
+.light-theme [class~="bg-[#141720]"],
+.light-theme [class~="bg-[#141822]"],
+.light-theme [class^="bg-[#141822]/"],
+.light-theme [class*=" bg-[#141822]/"],
+.light-theme [class~="bg-[#15181e]"],
+.light-theme [class~="bg-[#181a20]"],
+.light-theme [class^="bg-[#181a20]/"],
+.light-theme [class*=" bg-[#181a20]/"],
+.light-theme [class~="bg-[#181c27]"],
+.light-theme [class^="bg-[#181c27]/"],
+.light-theme [class*=" bg-[#181c27]/"],
+.light-theme [class~="bg-[#181d28]"],
+.light-theme [class~="bg-[#1a1814]"],
+.light-theme [class~="bg-[#1a1e24]"],
+.light-theme [class~="bg-[#1c1810]"],
+.light-theme [class~="bg-[#1e1b12]"],
+.light-theme [class~="bg-[#1e1c18]"],
+.light-theme [class~="bg-[#1e2329]"],
+.light-theme [class~="bg-zinc-900"],
+.light-theme [class^="bg-zinc-900/"],
+.light-theme [class*=" bg-zinc-900/"],
+.light-theme [class~="bg-zinc-950"],
+.light-theme [class^="bg-zinc-950/"],
+.light-theme [class*=" bg-zinc-950/"],
+.light-theme [class~="bg-zinc-850"] {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Nested Containers, Search Wells, Chips, Badges & Input Wells -> Airy Mint-Alabaster (#f2f7f4) */
+.light-theme [class*="bg-white/3"],
+.light-theme [class*="bg-white/5"],
+.light-theme [class*="bg-white/10"],
+.light-theme [class*="bg-white/15"],
+.light-theme [class*="bg-white/20"],
+.light-theme [class*="bg-black/20"],
+.light-theme [class*="bg-black/30"],
+.light-theme [class*="bg-black/40"],
+.light-theme [class*="bg-[#161b22]"],
+.light-theme [class*="bg-[#1a202c]"],
+.light-theme [class*="bg-[#1b1f28]"],
+.light-theme [class*="bg-[#1b212d]"],
+.light-theme [class*="bg-[#1c2230]"],
+.light-theme [class*="bg-[#202630]"],
+.light-theme [class*="bg-[#202736]"],
+.light-theme [class*="bg-[#241e14]"],
+.light-theme [class*="bg-[#252d3d]"],
+.light-theme [class*="bg-[#2b313a]"],
+.light-theme [class*="bg-[#363d4a]"],
+.light-theme [class*="bg-zinc-800"],
+.light-theme [class*="bg-zinc-750"] {
+  background-color: var(--bg-subtle) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Switch Tracks & Subtle Contrast Controls */
+.light-theme [class*="bg-zinc-700"] {
+  background-color: #d4e0d9 !important;
+  color: var(--text-primary) !important;
+}
+
+/* Modal, Drawer & Popover Backdrop Overlays (Light Translucent Scrim) */
+.light-theme [class~="fixed"][class*="bg-black/"],
+.light-theme [class~="absolute"][class*="bg-black/50"],
+.light-theme [class~="absolute"][class*="bg-black/60"],
+.light-theme [class~="absolute"][class*="bg-black/70"],
+.light-theme [class~="absolute"][class*="bg-black/80"],
+.light-theme [class~="absolute"][class*="bg-black/85"],
+.light-theme .fixed.inset-0.bg-black\/85,
+.light-theme .fixed.inset-0.bg-black\/80,
+.light-theme .fixed.inset-0.bg-black\/70,
+.light-theme .fixed.inset-0.bg-black\/60,
+.light-theme .fixed.inset-0.bg-black\/50,
+.light-theme .fixed.inset-0.bg-black\/40 {
+  background-color: rgba(20, 28, 24, 0.28) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+/* Interactive Hover States in Light Mode */
+.light-theme [class*="hover:bg-white/5"]:hover,
+.light-theme [class*="hover:bg-white/10"]:hover,
+.light-theme [class*="hover:bg-white/15"]:hover,
+.light-theme [class*="hover:bg-amber-500/5"]:hover,
+.light-theme [class*="hover:bg-[#141008]"]:hover,
+.light-theme [class*="hover:bg-[#161b22]"]:hover,
+.light-theme [class*="hover:bg-[#181a20]"]:hover,
+.light-theme [class*="hover:bg-[#202630]"]:hover,
+.light-theme [class*="hover:bg-[#363d4a]"]:hover,
+.light-theme [class*="hover:bg-zinc-900"]:hover,
+.light-theme [class*="hover:bg-zinc-800"]:hover,
+.light-theme [class*="hover:bg-zinc-750"]:hover {
+  background-color: #e9f0ec !important;
+}
+
+/* Borders & Dividers in Light Mode */
+.light-theme [class*="border-amber-500/"],
+.light-theme [class*="border-amber-400/"],
+.light-theme [class*="border-white/"],
+.light-theme [class*="border-zinc-800"],
+.light-theme [class*="border-zinc-700"],
+.light-theme [class*="border-zinc-600"],
+.light-theme [class*="border-[#1e222d]"],
+.light-theme [class*="border-[#232733]"],
+.light-theme [class*="border-[#2b313a]"],
+.light-theme [class*="divide-white/"] > :not(:first-child) {
+  border-color: var(--border-subtle) !important;
+}
+
+/* Text Colors in Light Mode - High-Contrast Obsidian-Graphite Ink */
+.light-theme [class*="text-zinc-100"],
+.light-theme [class*="text-zinc-200"],
+.light-theme [class*="text-zinc-300"],
+.light-theme [class*="text-[#f0f3f8]"],
+.light-theme [class*="text-white"] {
+  color: var(--text-primary) !important;
+}
+
+.light-theme [class*="hover:text-white"]:hover,
+.light-theme [class*="hover:text-zinc-100"]:hover,
+.light-theme [class*="hover:text-zinc-200"]:hover {
+  color: #090d0b !important;
+}
+
+.light-theme [class*="text-zinc-400"],
+.light-theme [class*="text-zinc-500"],
+.light-theme [class*="text-zinc-600"] {
+  color: var(--text-muted) !important;
+}
+
+/* --- REFINED SEMANTIC ACCENTS & STATUS COLORS FOR LIGHT MODE --- */
+
+.light-theme .nexus-logo-text {
+  color: var(--accent-primary) !important;
+}
+
+.light-theme [class*="backdrop-blur"] {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow: none !important;
+}
+
+/* Standalone Semantic Mint, Rose, & Amber Text Colors (WCAG Contrast on White) */
+.light-theme [class*="text-[#00c076]"],
+.light-theme [class*="text-[#00d080]"],
+.light-theme [class*="text-emerald-500"],
+.light-theme [class*="text-emerald-400"],
+.light-theme [class*="text-emerald-300"] {
+  color: var(--accent-primary) !important;
+}
+
+.light-theme [class*="text-[#f6465d]"],
+.light-theme [class*="text-[#f8556c]"],
+.light-theme [class*="text-rose-500"],
+.light-theme [class*="text-rose-400"],
+.light-theme [class*="text-rose-300"] {
+  color: var(--accent-negative) !important;
+}
+
+.light-theme [class*="text-amber-400"],
+.light-theme [class*="text-amber-300"],
+.light-theme [class*="text-amber-200"] {
+  color: var(--accent-warning) !important;
+}
+
+/* Translucent Semantic Tints & Badges in Light Mode */
+.light-theme [class^="bg-[#00c076]/"],
+.light-theme [class*=" bg-[#00c076]/"],
+.light-theme [class^="bg-[#00d080]/"],
+.light-theme [class*=" bg-[#00d080]/"],
+.light-theme [class^="bg-emerald-500/"],
+.light-theme [class*=" bg-emerald-500/"],
+.light-theme [class^="bg-emerald-950/"],
+.light-theme [class*=" bg-emerald-950/"] {
+  background-color: #e6f7f0 !important;
+  border-color: rgba(0, 143, 82, 0.28) !important;
+  color: var(--accent-primary) !important;
+}
+
+.light-theme [class^="bg-[#f6465d]/"],
+.light-theme [class*=" bg-[#f6465d]/"],
+.light-theme [class^="bg-[#f8556c]/"],
+.light-theme [class*=" bg-[#f8556c]/"],
+.light-theme [class^="bg-rose-500/"],
+.light-theme [class*=" bg-rose-500/"],
+.light-theme [class^="bg-rose-950/"],
+.light-theme [class*=" bg-rose-950/"] {
+  background-color: #fde8ea !important;
+  border-color: rgba(217, 33, 56, 0.28) !important;
+  color: var(--accent-negative) !important;
+}
+
+.light-theme [class*="bg-amber-500/"],
+.light-theme [class*="bg-amber-400/"] {
+  background-color: #fef3c7 !important;
+  border-color: rgba(180, 83, 9, 0.3) !important;
+  color: var(--accent-warning) !important;
+}
+
+/* Solid Green Buttons, Badges & Active Pills in Light Mode (High Contrast White Text) */
+.light-theme [class~="bg-[#00c076]"],
+.light-theme [class~="bg-[#00d080]"],
+.light-theme [class~="bg-[#00d684]"],
+.light-theme [class~="bg-[#00b06b]"],
+.light-theme [class~="bg-[#00b06c]"],
+.light-theme [class~="bg-emerald-600"],
+.light-theme .liquid-btn-green,
+.light-theme .liquid-btn-primary {
+  background-color: var(--accent-primary) !important;
+  border-color: var(--accent-primary) !important;
+  color: #ffffff !important;
+}
+
+.light-theme [class~="bg-[#00c076]"]:hover,
+.light-theme [class~="hover:bg-[#00c076]"]:hover,
+.light-theme [class~="bg-[#00d080]"]:hover,
+.light-theme [class~="hover:bg-[#00d080]"]:hover,
+.light-theme [class~="bg-[#00d684]"]:hover,
+.light-theme [class~="hover:bg-[#00d684]"]:hover,
+.light-theme [class~="bg-[#00b06b]"]:hover,
+.light-theme [class~="bg-[#00b06c]"]:hover,
+.light-theme [class~="hover:bg-[#00b06c]"]:hover,
+.light-theme .liquid-btn-green:hover,
+.light-theme .liquid-btn-primary:hover {
+  background-color: var(--accent-primary-hover) !important;
+  color: #ffffff !important;
+}
+
+.light-theme [class~="bg-[#00c076]"] *,
+.light-theme [class~="bg-[#00d080]"] *,
+.light-theme [class~="bg-[#00d684]"] *,
+.light-theme [class~="bg-[#00b06b]"] *,
+.light-theme [class~="bg-[#00b06c]"] *,
+.light-theme .liquid-btn-green *,
+.light-theme .liquid-btn-primary * {
+  color: #ffffff !important;
+}
+
+/* Preserve readable inner pills & toggle knobs inside solid green buttons */
+.light-theme [class~="bg-[#00c076]"] [class*="bg-black/"],
+.light-theme [class~="bg-[#00c076]"] [class*="bg-white/"] {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+}
+
+.light-theme [class~="bg-[#00c076]"] > .rounded-full.bg-black {
+  background-color: #ffffff !important;
+}
+
+.light-theme [class~="bg-zinc-700"] > .rounded-full.bg-black {
+  background-color: #ffffff !important;
+}
+
+/* Solid Red Buttons & Badges in Light Mode (High Contrast White Text) */
+.light-theme [class~="bg-[#f6465d]"],
+.light-theme [class~="bg-[#f8556c]"],
+.light-theme [class~="bg-[#ff5b73]"],
+.light-theme [class~="bg-rose-900"],
+.light-theme [class~="bg-rose-800"],
+.light-theme .liquid-btn-red {
+  background-color: var(--accent-negative) !important;
+  border-color: var(--accent-negative) !important;
+  color: #ffffff !important;
+}
+
+.light-theme [class~="bg-[#f6465d]"]:hover,
+.light-theme [class~="bg-[#f8556c]"]:hover,
+.light-theme [class~="hover:bg-[#f8556c]"]:hover,
+.light-theme [class~="bg-[#ff5b73]"]:hover,
+.light-theme [class~="bg-rose-900"]:hover,
+.light-theme .liquid-btn-red:hover {
+  background-color: var(--accent-negative-hover) !important;
+  color: #ffffff !important;
+}
+
+.light-theme [class~="bg-[#f6465d]"] *,
+.light-theme [class~="bg-[#f8556c]"] *,
+.light-theme [class~="bg-[#ff5b73]"] *,
+.light-theme [class~="bg-rose-900"] *,
+.light-theme .liquid-btn-red * {
+  color: #ffffff !important;
+}
+
+/* Disabled Solid Buttons in Light Mode */
+.light-theme button:disabled[class*="disabled:bg-zinc-800"] {
+  background-color: #eef4f0 !important;
+  border-color: #d4e0d9 !important;
+  color: #8d9c94 !important;
+}
+
+.light-theme button:disabled[class*="disabled:bg-zinc-800"] * {
+  color: #8d9c94 !important;
+}
+
+/* Active Underline Tabs in Light Mode */
+.light-theme .app-tab-active::after,
+.light-theme .app-subtab-active::after {
+  background: var(--accent-primary) !important;
+  box-shadow: none !important;
+}
+
+/* Flat Solid Button & Pill Styles */
+.order-btn-buy,
+.gradient-btn-buy,
+.gradient-pill-green {
+  background: #00c076 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0.5rem !important;
+  transition: background-color 0.15s ease-in-out !important;
+}
+
+.light-theme .order-btn-buy,
+.light-theme .gradient-btn-buy,
+.light-theme .gradient-pill-green {
+  background: var(--accent-primary) !important;
+  color: #ffffff !important;
+}
+
+.order-btn-buy:hover,
+.gradient-btn-buy:hover,
+.gradient-pill-green:hover {
+  background: #00d080 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.light-theme .order-btn-buy:hover,
+.light-theme .gradient-btn-buy:hover,
+.light-theme .gradient-pill-green:hover {
+  background: var(--accent-primary-hover) !important;
+}
+
+.order-btn-sell,
+.gradient-btn-sell,
+.gradient-pill-red {
+  background: #f6465d !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0.5rem !important;
+  transition: background-color 0.15s ease-in-out !important;
+}
+
+.light-theme .order-btn-sell,
+.light-theme .gradient-btn-sell,
+.light-theme .gradient-pill-red {
+  background: var(--accent-negative) !important;
+  color: #ffffff !important;
+}
+
+.order-btn-sell:hover,
+.gradient-btn-sell:hover,
+.gradient-pill-red:hover {
+  background: #f8556c !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.light-theme .order-btn-sell:hover,
+.light-theme .gradient-btn-sell:hover,
+.light-theme .gradient-pill-red:hover {
+  background: var(--accent-negative-hover) !important;
+}
+
+/* Bottom Navigation Bar & Fixed Panels */
+.light-theme #positions-section,
+.light-theme .fixed.bottom-0 {
+  background-color: var(--bg-surface) !important;
+  border-color: var(--border-subtle) !important;
+  box-shadow: none !important;
+}
+
+/* Header & Nav Specific Adjustments */
+.light-theme header,
+.light-theme nav {
+  background-color: var(--bg-surface) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+/* Toast Notifications in Light Mode */
+.light-theme [class*="bg-[#0a120c]"] {
+  background-color: #f0fdf4 !important;
+  color: #166534 !important;
+  border-color: #bbf7d0 !important;
+}
+.light-theme [class*="bg-[#140e06]"] {
+  background-color: #fffbeb !important;
+  color: #92400e !important;
+  border-color: #fde68a !important;
+}
+.light-theme [class*="bg-[#140708]"] {
+  background-color: #fef2f2 !important;
+  color: #991b1b !important;
+  border-color: #fecaca !important;
+}
+.light-theme [class*="bg-[#120e08]"] {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+/* Inputs & Form Controls */
+.light-theme input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([class*="bg-transparent"]),
+.light-theme select,
+.light-theme textarea {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border-color: #d4e0d9 !important;
+}
+
+.light-theme input[class*="bg-transparent"] {
+  background-color: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+.light-theme input[type="range"] {
+  background-color: #d4e0d9 !important;
+  accent-color: var(--accent-primary) !important;
+}
+
+.light-theme input[type="checkbox"],
+.light-theme input[type="radio"] {
+  accent-color: var(--accent-primary) !important;
+}
+
+.light-theme input::placeholder,
+.light-theme textarea::placeholder {
+  color: #8d9c94 !important;
+}
+
+/* Tab active / inactive */
+.light-theme .app-tab-active,
+.light-theme .app-tab-active:hover,
+.light-theme .app-tab-active:focus,
+.light-theme .app-tab-active:focus-visible,
+.light-theme .app-tab-active:active,
+.light-theme .app-subtab-active,
+.light-theme .app-subtab-active:hover,
+.light-theme .app-subtab-active:focus,
+.light-theme .app-subtab-active:focus-visible,
+.light-theme .app-subtab-active:active {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--text-primary) !important;
+  font-weight: 700 !important;
+}
+
+.light-theme .app-tab-inactive,
+.light-theme .app-tab-inactive:focus,
+.light-theme .app-tab-inactive:focus-visible,
+.light-theme .app-tab-inactive:active,
+.light-theme .app-subtab-inactive,
+.light-theme .app-subtab-inactive:focus,
+.light-theme .app-subtab-inactive:focus-visible,
+.light-theme .app-subtab-inactive:active {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--text-muted) !important;
+  font-weight: 500 !important;
+}
+
+.light-theme .app-tab-inactive:hover,
+.light-theme .app-subtab-inactive:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+/* Flat Popovers */
+.light-theme [class*="shadow-2xl"] {
+  box-shadow: none !important;
+}
+
+
+
+
+
